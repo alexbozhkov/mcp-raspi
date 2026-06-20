@@ -7,6 +7,7 @@ Type=simple
 User=<raspi-user>
 WorkingDirectory=<install-path>
 EnvironmentFile=<install-path>/.env
+Environment="KUBECONFIG=/home/<raspi-user>/.kube/config"
 ExecStart=<install-path>/.venv/bin/python -m src.main
 Restart=on-failure
 RestartSec=5
