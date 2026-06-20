@@ -22,17 +22,17 @@ mcp = FastMCP(
 
 @mcp.tool()
 async def deploy_frontend(ctx: Context) -> ToolResults:
-    return await run_deploy(DeployTargetChoices.FRONTEND)
+    return await run_deploy(DeployTargetChoices.FRONTEND, ctx)
 
 
 @mcp.tool()
 async def deploy_backend(ctx: Context) -> ToolResults:
-    return await run_deploy(DeployTargetChoices.BACKEND)
+    return await run_deploy(DeployTargetChoices.BACKEND, ctx)
 
 
 @mcp.tool()
 async def deploy_full_prod(ctx: Context) -> ToolResults:
-    return await run_deploy(DeployTargetChoices.FULL_PROD_DEPLOY)
+    return await run_deploy(DeployTargetChoices.FULL_PROD_DEPLOY, ctx)
 
 
 def main() -> None:
