@@ -2,7 +2,7 @@ from enum import StrEnum
 from pydantic import BaseModel
 
 
-class DeployChoices(StrEnum):
+class DeployTargetChoices(StrEnum):
     BACKEND = "backend"
     FRONTEND = "frontend"
     FULL_PROD_DEPLOY = "full_prod_deploy"
