@@ -1,0 +1,15 @@
+[Unit]
+Description=mcp-raspi MCP server
+After=network.target
+
+[Service]
+Type=simple
+User=<raspi-user>
+WorkingDirectory=<install-path>
+EnvironmentFile=<install-path>/.env
+ExecStart=<install-path>/.venv/bin/python -m src.main
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
