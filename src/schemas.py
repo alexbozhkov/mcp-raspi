@@ -1,5 +1,5 @@
 from enum import StrEnum
-from typing import NamedTuple
+from typing import NamedTuple, Optional
 from pydantic import BaseModel, Field
 
 from src.config import settings
@@ -124,3 +124,12 @@ DEPLOY_STEPS: dict[DeployTargetChoices, list[Step]] = {
         ),
     ],
 }
+
+
+class SystemInfoResults(BaseModel):
+    used_disk_gb: float
+    free_disk_gb: float
+    used_ram_gb: float
+    free_ram_gb: float
+    temperature_c: Optional[float] = None
+    temperature_sensor: Optional[str] = None
