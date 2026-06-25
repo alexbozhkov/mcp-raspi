@@ -4,8 +4,8 @@ import uvicorn
 from mcp.server.fastmcp import Context, FastMCP
 
 from src.config import settings
-from src.deploy import run_deploy
 from src.schema import DeployTargetChoices, ToolResults
+from src.tools.deploy import run_deploy
 
 logging.basicConfig(
     level=logging.INFO,
