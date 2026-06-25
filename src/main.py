@@ -4,8 +4,9 @@ import uvicorn
 from mcp.server.fastmcp import Context, FastMCP
 
 from src.config import settings
-from src.schema import DeployTargetChoices, ToolResults
+from src.schemas import DeployTargetChoices, SystemInfoResults, ToolResults
 from src.tools.deploy import run_deploy
+from src.resources.raspi_info import system_info
 
 logging.basicConfig(
     level=logging.INFO,
@@ -33,6 +34,11 @@ async def deploy_backend(ctx: Context) -> ToolResults:
 @mcp.tool()
 async def deploy_full_prod(ctx: Context) -> ToolResults:
     return await run_deploy(DeployTargetChoices.FULL_PROD_DEPLOY, ctx)
+
+
+@mcp.resource("resource://info")
+async def get_system_info() -> SystemInfoResults:
+    return await system_info()
 
 
 def main() -> None:

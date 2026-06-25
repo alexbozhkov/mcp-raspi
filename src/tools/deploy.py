@@ -5,7 +5,7 @@ from pathlib import Path
 from mcp.server.fastmcp import Context
 
 from src.config import settings
-from src.schema import DEPLOY_STEPS, DeployTargetChoices, ToolResults
+from src.schemas import DEPLOY_STEPS, DeployTargetChoices, ToolResults
 
 log = logging.getLogger("mcp_raspi.deploy")
 
